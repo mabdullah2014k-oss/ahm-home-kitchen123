@@ -47,14 +47,14 @@ footer{text-align:center;color:#aaa;padding:25px}
 <script>
 const products=[
 {group:'daily',name:'Chicken Biryani',price:450,desc:'Aromatic rice with chicken'},
-{group:'daily',name:'Chicken Karahi',price:1000,desc:'Homestyle chicken karahi'},
-{group:'daily',name:'Daal Chawal',price:340,desc:'Comforting lentils and rice'},
-{group:'frozen',name:'Chicken Samosa (12 pcs)',price:500,desc:'1 dargan'},
-{group:'frozen',name:'Shami Kebab (12 pcs)',price:700,desc:'Homemade frozen kebabs'},
+{group:'daily',name:'Chicken Karahi',price:1000,desc:'500 g'},
+{group:'daily',name:'Daal Chawal',price:340,desc:'1 kg'},
+{group:'frozen',name:'Chicken Samosa (12 pcs)',price:500,desc:'enjoy'},
+{group:'frozen',name:'Shami Kebab (12 pcs)',price:1300,desc:'feeling'},
 {group:'frozen',name:'Spring Rolls (12 pcs)',price:650,desc:'Crispy snack rolls'},
 {group:'snacks',name:'Chicken Sandwich',price:250,desc:'Freshly prepared sandwich'},
-{group:'snacks',name:'Pakora',price:200,desc:'Crispy assorted fritters'},
-{group:'snacks',name:'French Fries',price:180,desc:'Golden potato fries'}
+{group:'snacks',name:'Pakora',price,800,desc:'1 kg'},
+{group:'snacks',name:'French Fries',price:200,desc:'1 plate'}
 ];
 let cart=[];
 function renderMenu(){['daily','frozen','snacks'].forEach(g=>{document.getElementById(g).innerHTML=products.filter(p=>p.group===g).map(p=>`<article class="item"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">Rs. ${p.price}</div><br><button onclick="add('${p.name}')">Add to cart</button></article>`).join('')})}
