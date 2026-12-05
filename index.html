@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<title>AHM Home Kitchen</title>
+<style>
+:root{--gold:#d6ad55;--bg:#101010;--card:#1c1c1c;--muted:#bdbdbd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px Arial,sans-serif}
+header{text-align:center;padding:25px 14px;background:#080808;border-bottom:2px solid var(--gold)}
+h1{margin:0;color:var(--gold);font-size:28px}header p{margin:8px 0 0;color:#ddd}
+main{max-width:850px;margin:auto;padding:16px}
+h2{color:var(--gold);font-size:21px;margin:24px 0 12px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.item,.panel{background:var(--card);border:1px solid #3b3323;border-radius:12px;padding:14px}
+.item h3{margin:0 0 7px}.item p{color:var(--muted);margin:0 0 12px}
+.price{color:var(--gold);font-weight:bold}
+button{border:0;border-radius:8px;background:var(--gold);color:#17120a;font-weight:bold;padding:11px 14px;cursor:pointer}
+button.secondary{background:#333;color:white;border:1px solid #666}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border-radius:8px;border:1px solid #555;background:#101010;color:white}
+label{display:block;color:#ddd;font-size:14px}
+.cartrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #444}
+.total{font-size:21px;color:var(--gold);font-weight:bold;margin:14px 0}
+footer{text-align:center;color:#aaa;padding:25px}
+</style>
+</head>
+<body>
+<header><h1>AHM HOME KITCHEN</h1><p>Fresh, tasty food made with care · Abbottabad</p></header>
+<main>
+<h2>Daily Meals</h2><div class="menu" id="daily"></div>
+<h2>Frozen Food</h2><div class="menu" id="frozen"></div>
+<h2>Snacks</h2><div class="menu" id="snacks"></div>
+<h2>Your Shopping Cart</h2><section class="panel">
+<div id="cart"><p>Your cart is empty.</p></div><div class="total" id="total">Total: Rs. 0</div>
+<button class="secondary" onclick="clearCart()">Clear cart</button>
+</section>
+<h2>Customer Details & Order</h2><section class="panel">
+<label>Your name<input id="customer" placeholder="Enter your name"></label>
+<label>Phone number<input id="phone" type="tel" placeholder="Your phone number"></label>
+<label>Order type<select id="delivery"><option>Pickup</option><option>Delivery</option></select></label>
+<label>Address (if delivery)<textarea id="address" rows="2" placeholder="Enter delivery address"></textarea></label>
+<label>Extra notes<textarea id="notes" rows="2" placeholder="Any special instructions?"></textarea></label>
+<button onclick="sendOrder()">Order on WhatsApp</button>
+<p style="color:#aaa;font-size:13px">Orders are sent to AHM Home Kitchen on WhatsApp: 03307968318</p>
+</section>
+</main><footer>© AHM Home Kitchen</footer>
+<script>
+const products=[
+{group:'daily',name:'Chicken Biryani',price:350,desc:'Aromatic rice with chicken'},
+{group:'daily',name:'Chicken Karahi',price:650,desc:'Homestyle chicken karahi'},
+{group:'daily',name:'Daal Chawal',price:220,desc:'Comforting lentils and rice'},
+{group:'frozen',name:'Chicken Samosa (12 pcs)',price:600,desc:'Ready to fry'},
+{group:'frozen',name:'Shami Kebab (12 pcs)',price:700,desc:'Homemade frozen kebabs'},
+{group:'frozen',name:'Spring Rolls (12 pcs)',price:650,desc:'Crispy snack rolls'},
+{group:'snacks',name:'Chicken Sandwich',price:250,desc:'Freshly prepared sandwich'},
+{group:'snacks',name:'Pakora',price:200,desc:'Crispy assorted fritters'},
+{group:'snacks',name:'French Fries',price:180,desc:'Golden potato fries'}
+];
+let cart=[];
+function renderMenu(){['daily','frozen','snacks'].forEach(g=>{document.getElementById(g).innerHTML=products.filter(p=>p.group===g).map(p=>`<article class="item"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">Rs. ${p.price}</div><br><button onclick="add('${p.name}')">Add to cart</button></article>`).join('')})}
+function add(name){let p=products.find(x=>x.name===name),row=cart.find(x=>x.name===name);if(row)row.qty++;else cart.push({...p,qty:1});renderCart()}
+function renderCart(){let el=document.getElementById('cart');if(!cart.length){el.innerHTML='<p>Your cart is empty.</p>'}else{el.innerHTML=cart.map((x,i)=>`<div class="cartrow"><span>${x.name} × ${x.qty}</span><span>Rs. ${x.price*x.qty} <button class="secondary" onclick="removeItem(${i})">−</button></span></div>`).join('')}document.getElementById('total').textContent='Total: Rs. '+cart.reduce((s,x)=>s+x.price*x.qty,0)}
+function removeItem(i){cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);renderCart()}
+function clearCart(){cart=[];renderCart()}
+function sendOrder(){if(!cart.length){alert('Please add an item to your cart first.');return}let name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),type=document.getElementById('delivery').value,address=document.getElementById('address').value.trim(),notes=document.getElementById('notes').value.trim();if(!name||!phone){alert('Please enter your name and phone number.');return}if(type==='Delivery'&&!address){alert('Please enter your delivery address.');return}let lines=cart.map(x=>`${x.name} x ${x.qty} = Rs. ${x.price*x.qty}`).join('\n');let total=cart.reduce((s,x)=>s+x.price*x.qty,0);let msg=`AHM HOME KITCHEN ORDER\nName: ${name}\nPhone: ${phone}\nOrder type: ${type}\n${type==='Delivery'?'Address: '+address+'\n':''}Items:\n${lines}\nTotal: Rs. ${total}\nNotes: ${notes}`;location.href='https://wa.me/923307968318?text='+encodeURIComponent(msg)}
+renderMenu();renderCart();
+</script>
+</body></html>
